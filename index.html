@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Us ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+
+  /* ✅ FIX: scroll enable */
+  overflow-y:auto;
+}
+
+/* smooth scroll */
+html{
+  scroll-behavior:smooth;
+}
+
+/* stars */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* image */
+.main-img{
+  width:180px;
+  border-radius:20px;
+  margin:15px auto;
+  display:block;
+  box-shadow:0 0 25px pink;
+}
+
+/* buttons */
+.btn{
+  padding:10px 18px;
+  border-radius:20px;
+  border:none;
+  margin:8px;
+}
+#yes{
+  background:#ff4da6;
+  color:white;
+  animation:glow 1.5s infinite;
+}
+#no{
+  background:#444;
+  color:white;
+  position:absolute;
+}
+
+/* glow */
+@keyframes glow{
+  0%{box-shadow:0 0 5px pink;}
+  50%{box-shadow:0 0 20px pink;}
+  100%{box-shadow:0 0 5px pink;}
+}
+
+/* question */
+#question{
+  margin-top:20px;
+  font-size:22px;
+  color:#ff99cc;
+  text-shadow:0 0 10px pink;
+}
+
+/* cursor */
+.cursor{
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+
+/* message */
+#msg{
+  display:none;
+  margin:20px;
+}
+
+/* love letter */
+#loveLetter{
+  display:none;
+  margin:20px;
+  margin-bottom:120px;
+  white-space:pre-line;
+  color:#ffd6e7;
+}
+
+/* falling */
+.rose,.heart{
+  position:absolute;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(100vh);}
+}
+
+/* explosion */
+.big-heart{
+  position:fixed;
+  animation:explode 1s forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) scale(2);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<h1>Hey Jyotibrata ❤️</h1>
+
+<img src="pic1.jpg" class="main-img">
+
+<div id="typing"></div>
+<div id="countdown"></div>
+<div id="question"></div>
+
+<button id="yes" class="btn" onclick="yesClick()">Yes 💖</button>
+<button id="no" class="btn">No 😢</button>
+
+<div id="msg">
+  <p>22/04/2026 e tumi amake tomar moner kotha bolechile... 💖</p>
+</div>
+
+<div id="ring" style="display:none;font-size:50px;">💍</div>
+<div id="loveLetter"></div>
+
+<!-- audio -->
+<audio id="bgMusic" loop><source src="song.mp3"></audio>
+<audio id="voice"><source src="voice.mp3"></audio>
+<audio id="heartbeat" loop><source src="heartbeat.mp3"></audio>
+
+<script>
+
+/* ⭐ stars */
+let c=document.getElementById("stars");
+let ctx=c.getContext("2d");
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<200;i++){
+ stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+}
+function drawStars(){
+ ctx.clearRect(0,0,c.width,c.height);
+ ctx.fillStyle="white";
+ stars.forEach(s=>{
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+  s.y+=0.3;
+  if(s.y>c.height)s.y=0;
+ });
+ requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* typing intro */
+let t="From 22 April… to forever ❤️";
+let ti=0;
+(function(){
+ if(ti<t.length){
+  document.getElementById("typing").innerHTML+=t[ti++];
+  setTimeout(arguments.callee,70);
+ }
+})();
+
+/* days */
+let start=new Date("2026-04-22");
+let now=new Date();
+let diff=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-
+new Date(start.getFullYear(),start.getMonth(),start.getDate()))/(1000*60*60*24));
+document.getElementById("countdown").innerHTML="Together for "+diff+" days 💕";
+
+/* question typing */
+let q="Will you be my forever? 💍";
+let qi=0;
+function typeQ(){
+ let el=document.getElementById("question");
+ if(qi<q.length){
+  el.innerHTML=q.substring(0,qi+1)+'<span class="cursor">|</span>';
+  qi++;
+  setTimeout(typeQ,60);
+ }else{
+  el.innerHTML=q+'<span class="cursor">|</span>';
+ }
+}
+setTimeout(typeQ,2000);
+
+/* no escape */
+let n=document.getElementById("no");
+n.onmouseover=()=>{
+ n.style.top=Math.random()*80+"vh";
+ n.style.left=Math.random()*80+"vw";
+};
+
+/* 💖 LOVE LETTER */
+let text=`22/04/2026 e tumi amake tomar moner kotha bolechile... ❤️
+
+Sei din ta amar jibon er ekta shobcheye sundor golper shurur moto chilo...
+Tokhon theke aaj porjonto, prottekta moment amar mone ekta alada jayga niyeche ✨
+
+Tumi amar jibone eshe sudhu ekta manush hoye thako ni...
+Tumi amar shanti hoye gecho, amar hashi hoye gecho 💕
+
+Tomar kachhe thakle sob kichu easy lage...
+Tomar ekta chhoto hashi amar puro din ta change kore dite pare 🥺
+
+Ami jani na future ki likhe rekheche...
+Kintu ekta kotha jani—
+Tomar sathe thakle, ami sob kichu face korte parbo ❤️
+
+Tumi amar aaj, amar kal, aar amar shobcheye boro comfort 💖
+
+Jodi tomar sathe eibhabei cholte pari...
+Tahole amar ar kichu chai na...
+
+Will you stay with me forever? 💍`;
+
+function typeLetter(){
+ let i=0;
+ let box=document.getElementById("loveLetter");
+ box.style.display="block";
+ function t(){
+  if(i<text.length){
+   box.innerHTML+=text[i++];
+   setTimeout(t,40);
+  }
+ }
+ t();
+}
+
+/* hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.innerHTML="❤️";
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(3+Math.random()*3)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},300);
+
+/* roses */
+setInterval(()=>{
+ let r=document.createElement("div");
+ r.innerHTML="🌹";
+ r.className="rose";
+ r.style.left=Math.random()*100+"vw";
+ r.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(r);
+ setTimeout(()=>r.remove(),7000);
+},500);
+
+/* fireworks */
+function firework(){
+ for(let i=0;i<50;i++){
+  let f=document.createElement("div");
+  f.innerHTML="✨";
+  f.style.position="absolute";
+  f.style.left=window.innerWidth/2+"px";
+  f.style.top=window.innerHeight/2+"px";
+  document.body.appendChild(f);
+
+  let x=(Math.random()-0.5)*500;
+  let y=(Math.random()-0.5)*500;
+
+  f.animate([{transform:"translate(0,0)"},{transform:`translate(${x}px,${y}px)`}],{duration:1000});
+  setTimeout(()=>f.remove(),1000);
+ }
+}
+
+/* explosion */
+function heartExplosion(){
+ for(let i=0;i<80;i++){
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.className="big-heart";
+
+  let x=(Math.random()-0.5)*800+"px";
+  let y=(Math.random()-0.5)*800+"px";
+
+  h.style.setProperty('--x',x);
+  h.style.setProperty('--y',y);
+
+  h.style.left=window.innerWidth/2+"px";
+  h.style.top=window.innerHeight/2+"px";
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1000);
+ }
+}
+
+/* YES CLICK */
+function yesClick(){
+ document.getElementById("msg").style.display="block";
+ document.getElementById("ring").style.display="block";
+
+ let music=document.getElementById("bgMusic");
+ let voice=document.getElementById("voice");
+ let hb=document.getElementById("heartbeat");
+
+ voice.play().catch(()=>{});
+ hb.volume=0.4;
+ hb.play().catch(()=>{});
+
+ music.volume=0;
+ music.currentTime=15;
+ music.play().catch(()=>{});
+
+ let vol=0;
+ let fade=setInterval(()=>{
+  if(vol<1){
+    vol+=0.05;
+    music.volume=vol;
+  } else clearInterval(fade);
+ },200);
+
+ document.body.style.boxShadow="inset 0 0 150px pink";
+
+ firework();
+ heartExplosion();
+ typeLetter();
+
+ /* ✅ auto scroll */
+ document.getElementById("loveLetter").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
